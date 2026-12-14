@@ -22,7 +22,10 @@ export default async function Home() {
               Odontólogos y clínicas dentales verificados en {cities.map((c) => c.name).join(", ")} (Cundinamarca). Opiniones reales de pacientes y
               confirmación por WhatsApp.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 max-w-2xl text-slate-900">
+              <SearchBox cities={cities} specialties={specs} />
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="/urgencias" className="btn-urgent">
                 Tengo una urgencia odontológica <span aria-hidden>→</span>
               </Link>
@@ -31,15 +34,21 @@ export default async function Home() {
               </Suspense>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative hidden lg:block">
-              <div className="absolute bottom-0 left-8 top-10 w-[360px] rounded-[3rem] bg-brand-100" aria-hidden />
-              {/* Imagen temporal: reemplazar /public/hero-temporal.jpg por la foto definitiva */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hero-temporal.jpg" alt="" className="relative h-[540px] w-auto rounded-[3rem] object-cover" />
+          <div className="relative mx-auto hidden w-full max-w-md lg:block">
+            <div className="absolute inset-x-6 bottom-0 top-10 rounded-[3rem] bg-brand-100" aria-hidden />
+            {/* Imagen temporal: reemplazar /public/hero-temporal.jpg por la foto definitiva */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hero-temporal.jpg" alt="" className="relative mx-auto h-[460px] w-auto rounded-[3rem] object-cover" />
+            <div className="absolute -left-4 bottom-16 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-white">✓</span>
+              <span>
+                <span className="block text-sm font-bold">Perfiles verificados</span>
+                <span className="block text-xs text-slate-500">Registro profesional ReTHUS</span>
+              </span>
             </div>
-            <div className="lg:absolute lg:right-0 lg:top-1/2 lg:w-80 lg:-translate-y-1/2">
-              <SearchBox cities={cities} specialties={specs} />
+            <div className="absolute -right-2 top-16 rounded-2xl bg-white px-4 py-3 shadow-lg">
+              <span className="block text-lg font-extrabold text-brand-800">24/7</span>
+              <span className="block text-xs text-slate-500">Reservas en línea</span>
             </div>
           </div>
         </div>

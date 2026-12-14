@@ -5,7 +5,7 @@ import { useState } from "react";
 
 type Opt = { slug: string; name: string; department?: string };
 
-/** Buscador principal en tarjeta flotante: arma URLs limpias para SEO (/ortodoncista/funza). */
+/** Buscador principal en tarjeta: arma URLs limpias para SEO (/ortodoncista/funza). */
 export function SearchBox({ cities, specialties }: { cities: Opt[]; specialties: Opt[] }) {
   const router = useRouter();
   const [spec, setSpec] = useState(specialties[0]?.slug ?? "odontologo");
@@ -30,8 +30,8 @@ export function SearchBox({ cities, specialties }: { cities: Opt[]; specialties:
           <p className="text-sm text-slate-500">Elige la especialidad y la ciudad.</p>
         </div>
       </div>
-      <div className="mt-5 space-y-3">
-        <label className="block">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <label className="block flex-1">
           <span className="sr-only">Especialidad</span>
           <select className="input h-12 bg-white" value={spec} onChange={(e) => setSpec(e.target.value)}>
             {specialties.map((s) => (
@@ -41,7 +41,7 @@ export function SearchBox({ cities, specialties }: { cities: Opt[]; specialties:
             ))}
           </select>
         </label>
-        <label className="block">
+        <label className="block flex-1">
           <span className="sr-only">Ciudad</span>
           <select className="input h-12 bg-white" value={city} onChange={(e) => setCity(e.target.value)}>
             <option value="">Todas las ciudades</option>
@@ -53,11 +53,11 @@ export function SearchBox({ cities, specialties }: { cities: Opt[]; specialties:
             ))}
           </select>
         </label>
-        <button className="btn-primary h-12 w-full">
+        <button className="btn-primary h-12 w-full sm:w-auto sm:px-6">
           Buscar <span aria-hidden>→</span>
         </button>
       </div>
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-500">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <rect x="5" y="11" width="14" height="10" rx="2" />
           <path d="M8 11V8a4 4 0 0 1 8 0v3" />
