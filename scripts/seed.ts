@@ -24,6 +24,7 @@ const SPECIALTIES = [
   ["rehabilitador-oral", "Rehabilitación oral", "Rehabilitador oral", "Rehabilitadores orales", "Coronas, prótesis y rehabilitación de la boca."],
   ["estetica-dental", "Estética dental", "Odontólogo estético", "Odontólogos estéticos", "Diseño de sonrisa, blanqueamiento y carillas."],
   ["cirujano-oral", "Cirugía oral", "Cirujano oral", "Cirujanos orales", "Extracciones, cordales y cirugía maxilofacial."],
+  ["radiologo-oral", "Radiología oral", "Radiólogo oral", "Radiólogos orales", "Radiografías, tomografías y diagnóstico por imagen dental."],
 ] as const;
 
 const base: PlanFeatures = {

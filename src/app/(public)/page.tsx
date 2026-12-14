@@ -56,7 +56,7 @@ export default async function Home() {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-2xl">Especialidades</h2>
-        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {specs.map((s, i) => (
             <SpecialtyCard key={s.id} slug={s.slug} name={s.name} description={s.description} tint={TINTS[i % TINTS.length]} />
           ))}
