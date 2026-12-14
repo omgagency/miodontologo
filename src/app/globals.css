@@ -89,3 +89,7 @@ h2 {
 @utility btn-light {
   @apply btn bg-white text-brand-900 hover:bg-brand-50;
 }
+
+@utility pill {
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition;
+}
