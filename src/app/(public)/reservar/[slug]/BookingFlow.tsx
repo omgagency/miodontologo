@@ -53,7 +53,7 @@ export function BookingFlow(props: {
   const [error, setError] = useState<string | null>(null);
 
   const [weekStart, setWeekStart] = useState(props.initial.day ?? today);
-  const [slots, setSlots] = useState<SlotDTO[] | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; slots: SlotDTO[] } | null>(null);
 
   const service = services.find((s) => s.id === serviceId) ?? null;
   const duration = service?.durationMin ?? Math.min(...services.map((s) => s.durationMin), 30);
@@ -64,6 +64,8 @@ export function BookingFlow(props: {
     try {
       const d = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
       if (d && d.slug === provider.slug && Date.now() - d.savedAt < 7 * 86400_000) {
+        // Restaurar el borrador después de hidratar (localStorage no existe en el servidor)
+        /* eslint-disable react-hooks/set-state-in-effect */
         setServiceId(d.serviceId);
         if (d.startsAt && new Date(d.startsAt) > new Date()) setStartsAt(d.startsAt);
         setLocationId(d.locationId ?? null);
@@ -74,6 +76,7 @@ export function BookingFlow(props: {
           setPhone(d.phone);
         }
         setRestored(true);
+        /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -83,18 +86,20 @@ export function BookingFlow(props: {
     if (!serviceId && !startsAt) return;
     const draft: Draft = { slug: provider.slug, providerName: provider.name, serviceId, startsAt, locationId, firstVisit, note, name, phone, savedAt: Date.now() };
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    window.dispatchEvent(new Event("mo_reserva_change"));
   }, [provider.slug, provider.name, serviceId, startsAt, locationId, firstVisit, note, name, phone]);
 
+  const slotsKey = `${duration}|${weekStart}|${locationId}`;
+  const slots = loaded?.key === slotsKey ? loaded.slots : null;
   useEffect(() => {
     let cancel = false;
-    setSlots(null);
     fetchSlots(provider.id, duration, weekStart, 7, locationId).then((s) => {
-      if (!cancel) setSlots(s);
+      if (!cancel) setLoaded({ key: slotsKey, slots: s });
     });
     return () => {
       cancel = true;
     };
-  }, [provider.id, duration, weekStart, locationId]);
+  }, [provider.id, duration, weekStart, locationId, slotsKey]);
 
   // Al elegir el servicio, verificar que su duración quepa en el horario elegido
   function chooseService(svc: Service) {
@@ -151,7 +156,7 @@ export function BookingFlow(props: {
     });
   }
 
-  const Summary = () => (
+  const summary = (
     <div className="card space-y-1 p-4 text-sm">
       <p className="font-semibold">{provider.name}</p>
       {startsAt && (
@@ -191,7 +196,7 @@ export function BookingFlow(props: {
         </Link>
       </div>
       {restored && <p className="rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-800">Continuamos tu reserva donde la dejaste.</p>}
-      <Summary />
+      {summary}
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
       {step === 0 && (
@@ -229,7 +234,7 @@ export function BookingFlow(props: {
                 const list = slots.filter((s) => s.day === d);
                 return (
                   <div key={d}>
-                    <p className="text-center text-xs font-semibold capitalize text-slate-600">{formatDayShort(d)}</p>
+                    <p className="text-center text-xs font-semibold text-slate-600 first-letter:uppercase">{formatDayShort(d)}</p>
                     <div className="mt-1 flex flex-col gap-1">
                       {list.length === 0 && <span className="text-center text-xs text-slate-400">—</span>}
                       {list.map((s) => (

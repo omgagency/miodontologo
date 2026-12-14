@@ -10,6 +10,8 @@ import { profilePath, siteUrl } from "@/lib/site";
  * Al agregar una ciudad desde super admin aparece aquí sin tocar código.
  * Solo se incluyen combinaciones ciudad x especialidad con al menos un perfil (evita páginas vacías).
  */
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const [cityRows, specRows, provs, combos] = await Promise.all([

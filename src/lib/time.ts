@@ -99,3 +99,7 @@ export function formatDateTime(date: Date): string {
 }
 
 export const WEEKDAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+export function daysAgo(n: number): Date {
+  return new Date(Date.now() - n * 86400_000);
+}

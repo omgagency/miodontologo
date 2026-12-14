@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Proyecto MiOdontólogo
+
+- Interfaz y textos en español (Colombia). Zona horaria fija America/Bogota (UTC-5): usar `src/lib/time.ts`, nunca la hora del servidor.
+- Se usa el modelo de caché clásico (sin `cacheComponents`); el layout raíz es `force-dynamic`.
+- Las clases utilitarias propias (`btn-primary`, `input`, `card`…) están en `src/app/globals.css` como `@utility` (Tailwind 4 no permite `@apply` de clases de `@layer components`).
+- Todo acceso del panel pasa por `panelContext()` / `actionContext()` (`src/lib/panel.ts`) para que cada odontólogo solo vea sus datos (Ley 1581).
+- Cambios de modelo: editar `src/db/schema.ts` y correr `npm run db:generate`.
