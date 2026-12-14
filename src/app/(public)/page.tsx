@@ -145,12 +145,14 @@ export default async function Home() {
               key={c.id}
               className="flex items-center gap-4 rounded-3xl border border-sand-200 bg-white p-4 shadow-sm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={cityIcon(c.slug)}
-                alt=""
-                className="icono h-16 w-16 shrink-0 object-contain"
-              />
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-100/60">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={cityIcon(c.slug)}
+                  alt=""
+                  className="icono h-11 w-11 object-contain"
+                />
+              </span>
               <div className="min-w-0">
                 <p className="text-lg font-bold text-slate-900">
                   {c.name}, {c.department}
@@ -199,12 +201,14 @@ export default async function Home() {
               key={t}
               className="flex items-center gap-4 rounded-3xl border border-sand-200 bg-white p-4 shadow-sm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/iconos/${icon}.png`}
-                alt=""
-                className="icono h-16 w-16 shrink-0 object-contain"
-              />
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-100/60">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/iconos/${icon}.png`}
+                  alt=""
+                  className="icono h-11 w-11 object-contain"
+                />
+              </span>
               <div>
                 <p className="text-lg font-bold text-slate-900">{t}</p>
                 <p className="mt-1 text-sm text-slate-500">{d}</p>

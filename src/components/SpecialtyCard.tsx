@@ -57,7 +57,7 @@ export function SpecialtyCard({
       <span className="grid h-24 w-24 place-items-center rounded-full bg-brand-100/60 transition group-hover:bg-brand-100">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt="" className="icono h-16 w-16 object-contain" />
+          <img src={img} alt="" className="icono h-14 w-14 object-contain" />
         ) : (
           <LogoMark size={44} className="text-brand-700" />
         )}
