@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ContinueBooking } from "./ContinueBooking";
 
-/** Ícono de línea: silueta de diente con un brillo, en trazo fino. */
-export function LogoMark({ size = 30, className = "text-brand-800" }: { size?: number; className?: string }) {
+/** Ícono de línea: muela de un solo trazo redondeado, con un pequeño brillo. */
+export function LogoMark({ size = 36, className = "text-brand-700" }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 6.5c-1.9 0-2.9 1-4.3 1S9.4 6.4 7.8 6.9C5.5 7.6 5 10.1 5.5 12.2c.4 1.7 1 2.9 1.3 4.8.4 2.4.8 6.6 2.5 6.6 1.6 0 1.8-3.2 2.4-4.8.5-1.1.9-1.6 4.3-1.6s3.8.5 4.3 1.6c.6 1.6.8 4.8 2.4 4.8 1.7 0 2.1-4.2 2.5-6.6.3-1.9.9-3.1 1.3-4.8.5-2.1 0-4.6-2.3-5.3-1.6-.5-2.5.6-3.9.6s-2.4-1-4.3-1z" />
-      <path d="M10.2 10.2c.6-.9 1.6-1.3 2.6-1.1" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10.5 5.5C7.2 5.5 5.5 8 5.5 11c0 2.8 1.5 4.6 2.1 7.6.7 3.6 1.3 7.9 3.6 7.9 2 0 2.4-4 3.2-6.1.4-1.1.9-1.6 1.6-1.6s1.2.5 1.6 1.6c.8 2.1 1.2 6.1 3.2 6.1 2.3 0 2.9-4.3 3.6-7.9.6-3 2.1-4.8 2.1-7.6 0-3-1.7-5.5-5-5.5-2.2 0-3.5 1.3-5.5 1.3s-3.3-1.3-5.5-1.3z" />
+      <path d="M9.6 9.6c-.6.5-.9 1.3-.9 2.1" strokeWidth="1.8" />
     </svg>
   );
 }
@@ -14,9 +14,9 @@ export function LogoMark({ size = 30, className = "text-brand-800" }: { size?: n
 export function Logo({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   return (
     <Link href="/" className={`flex items-center gap-2 ${className}`}>
-      <LogoMark className={dark ? "text-brand-300" : "text-brand-600"} />
-      <span className={`text-xl font-bold tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
-        Mi<span className={dark ? "text-brand-300" : "text-brand-600"}>Odontólogo</span>
+      <LogoMark className={dark ? "text-brand-300" : "text-brand-700"} />
+      <span className={`text-xl font-semibold tracking-tight ${dark ? "text-white" : "text-slate-800"}`}>
+        MiOdontólogo
       </span>
     </Link>
   );
