@@ -57,10 +57,10 @@ export default async function AgendaPage({ searchParams }: PageProps<"/panel">) 
           <Link className="btn-secondary btn-sm" href={`/panel?vista=${view}&dia=${addDays(start, step)}`}>
             →
           </Link>
-          <Link className={`btn-sm btn ${view === "dia" ? "bg-brand-600 text-white" : "btn-secondary"}`} href={`/panel?vista=dia&dia=${day}`}>
+          <Link className={`${view === "dia" ? "btn-primary" : "btn-secondary"} btn-sm`} href={`/panel?vista=dia&dia=${day}`}>
             Día
           </Link>
-          <Link className={`btn-sm btn ${view === "semana" ? "bg-brand-600 text-white" : "btn-secondary"}`} href={`/panel?vista=semana&dia=${day}`}>
+          <Link className={`${view === "semana" ? "btn-primary" : "btn-secondary"} btn-sm`} href={`/panel?vista=semana&dia=${day}`}>
             Semana
           </Link>
         </div>
