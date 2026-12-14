@@ -15,8 +15,25 @@ export default async function Home() {
   ]);
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-sand-50 via-white to-brand-50">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
+      <section className="relative overflow-hidden bg-white">
+        {/* Foto del hero: /public/hero.webp (escritorio) y /public/hero-movil.webp (celular) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero.webp"
+          alt=""
+          className="absolute inset-y-0 right-0 hidden h-full w-[68%] object-cover object-[75%_center] lg:block"
+        />
+        <div
+          className="absolute inset-y-0 left-0 hidden w-[75%] bg-gradient-to-r from-white from-45% via-white/80 to-transparent lg:block"
+          aria-hidden
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-movil.webp"
+          alt=""
+          className="h-64 w-full object-cover object-[70%_30%] sm:h-80 lg:hidden"
+        />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
           <div>
             <p className="badge border border-brand-200 bg-white px-3 py-1 text-brand-700">
               <span aria-hidden>♡</span> Salud oral cerca de ti
@@ -43,40 +60,6 @@ export default async function Home() {
                   target="/buscar"
                 />
               </Suspense>
-            </div>
-          </div>
-          <div className="relative mx-auto hidden w-full max-w-md lg:block">
-            <div
-              className="absolute inset-x-6 bottom-0 top-10 rounded-[3rem] bg-brand-100"
-              aria-hidden
-            />
-            {/* Imagen temporal: reemplazar /public/hero-temporal.jpg por la foto definitiva */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hero-temporal.jpg"
-              alt=""
-              className="relative mx-auto h-[460px] w-auto rounded-[3rem] object-cover"
-            />
-            <div className="absolute -left-4 bottom-16 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lg">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-white">
-                ✓
-              </span>
-              <span>
-                <span className="block text-sm font-bold">
-                  Perfiles verificados
-                </span>
-                <span className="block text-xs text-slate-500">
-                  Registro profesional ReTHUS
-                </span>
-              </span>
-            </div>
-            <div className="absolute -right-2 top-16 rounded-2xl bg-white px-4 py-3 shadow-lg">
-              <span className="block text-lg font-extrabold text-brand-800">
-                24/7
-              </span>
-              <span className="block text-xs text-slate-500">
-                Reservas en línea
-              </span>
             </div>
           </div>
         </div>
