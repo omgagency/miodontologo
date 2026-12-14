@@ -8,7 +8,7 @@ export async function Footer() {
     <footer className="mt-16 bg-brand-800 text-brand-100">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3">
         <div>
-          <p className="font-serif text-lg text-white">Odontólogos por ciudad</p>
+          <p className="font-semibold text-white">Odontólogos por ciudad</p>
           <ul className="mt-2 space-y-1">
             {cities.map((c) => (
               <li key={c.id}>
@@ -20,7 +20,7 @@ export async function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-serif text-lg text-white">Urgencias odontológicas</p>
+          <p className="font-semibold text-white">Urgencias odontológicas</p>
           <ul className="mt-2 space-y-1">
             {cities.map((c) => (
               <li key={c.id}>
@@ -42,7 +42,7 @@ export async function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-serif text-lg text-white">{SITE_NAME}</p>
+          <p className="font-semibold text-white">{SITE_NAME}</p>
           <ul className="mt-2 space-y-1">
             <li><Link className="link text-brand-100" href="/registro-odontologo">Registra tu consultorio</Link></li>
             <li><Link className="link text-brand-100" href="/mis-citas">Mis citas</Link></li>
