@@ -1,3 +1,4 @@
+import { TEMA } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
 // Todo el sitio se renderiza por solicitud (datos siempre frescos desde la base de datos).
 export const dynamic = "force-dynamic";
 
-export const viewport: Viewport = { themeColor: "#0b4d3b" };
+export const viewport: Viewport = { themeColor: TEMA === "teal" ? "#114f52" : "#0b4d3b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${body.variable} h-full antialiased`}>
+    <html lang="es-CO" data-tema={TEMA} className={`${body.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

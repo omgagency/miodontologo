@@ -9,3 +9,9 @@ export function siteUrl() {
 export function profilePath(p: { type: string; slug: string }) {
   return p.type === "clinic" ? `/clinica/${p.slug}` : `/dr/${p.slug}`;
 }
+
+/**
+ * Tema de color del sitio. "verde" es el original; "teal" es la prueba con la referencia de Diego.
+ * Para volver al verde basta con cambiar este valor. Los colores de cada tema están en globals.css.
+ */
+export const TEMA: "verde" | "teal" = "teal";

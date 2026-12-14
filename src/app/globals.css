@@ -100,3 +100,28 @@ input[type="radio"] {
   width: 1rem;
   height: 1rem;
 }
+
+/* Tema de prueba "teal" (ver TEMA en src/lib/site.ts). */
+html[data-tema="teal"] {
+  --color-brand-50: #eefafa;
+  --color-brand-100: #d3f0f0;
+  --color-brand-200: #a9e0e1;
+  --color-brand-300: #72c8ca;
+  --color-brand-400: #39a9ac;
+  --color-brand-500: #1a9094;
+  --color-brand-600: #0f7c80;
+  --color-brand-700: #0e6568;
+  --color-brand-800: #114f52;
+  --color-brand-900: #0d3c3f;
+  --color-accent-300: #a9e0e1;
+  --color-accent-400: #39a9ac;
+  --color-accent-500: #1a9094;
+  --color-sand-50: #f7fbfb;
+  --color-sand-100: #f1f7f8;
+  --color-sand-200: #dcebec;
+}
+
+/* Los íconos PNG son verdes: en el tema teal se giran al mismo tono. */
+html[data-tema="teal"] .icono {
+  filter: hue-rotate(28deg) saturate(1.05);
+}

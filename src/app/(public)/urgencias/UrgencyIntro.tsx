@@ -26,7 +26,7 @@ export function UrgencyIntro({ title }: { title: string }) {
         <img
           src="/iconos/urgencias.png"
           alt=""
-          className="hidden h-28 w-28 shrink-0 rounded-3xl bg-white/80 p-2 sm:block"
+          className="icono hidden h-28 w-28 shrink-0 rounded-3xl bg-white/80 p-2 sm:block"
         />
       </div>
       <p className="mt-3 text-xs text-red-900/70">

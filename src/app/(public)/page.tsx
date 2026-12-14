@@ -8,6 +8,25 @@ import { SearchBox } from "@/components/SearchBox";
 import { LogoMark } from "@/components/Header";
 import { SpecialtyCard, TINTS } from "@/components/SpecialtyCard";
 
+const TRUST: [string, string][] = [
+  [
+    "Perfiles verificados",
+    "M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Zm-3.5 9 2.5 2.5 4.5-5",
+  ],
+  [
+    "Reserva en línea 24/7",
+    "M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11ZM4 9.5h16M8.5 2.5v3M15.5 2.5v3M9 14.5l2 2 4-4",
+  ],
+  [
+    "Confirmación por WhatsApp",
+    "M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Zm5-11.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1.2-.5-2.5-1.8-3-3l1-1-1-2L9 8.5Z",
+  ],
+  [
+    "Opiniones reales",
+    "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z",
+  ],
+];
+
 export default async function Home() {
   const [cities, specs] = await Promise.all([
     getActiveCities(),
@@ -16,15 +35,15 @@ export default async function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-white">
-        {/* Foto del hero: /public/hero.webp (escritorio) y /public/hero-movil.webp (celular) */}
+        {/* Foto del hero a todo el ancho: /public/hero.webp (escritorio) y /public/hero-movil.webp (celular) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero.webp"
           alt=""
-          className="absolute inset-y-0 right-0 hidden h-full w-[68%] object-cover object-[75%_center] lg:block"
+          className="absolute inset-0 hidden h-full w-full object-cover object-[85%_20%] lg:block"
         />
         <div
-          className="absolute inset-y-0 left-0 hidden w-[75%] bg-gradient-to-r from-white from-45% via-white/80 to-transparent lg:block"
+          className="absolute inset-0 hidden bg-gradient-to-r from-white/95 from-30% via-white/70 via-50% to-transparent to-75% lg:block"
           aria-hidden
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,21 +52,21 @@ export default async function Home() {
           alt=""
           className="h-64 w-full object-cover object-[70%_30%] sm:h-80 lg:hidden"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-          <div>
-            <p className="badge border border-brand-200 bg-white px-3 py-1 text-brand-700">
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-14 lg:py-16">
+          <div className="max-w-xl">
+            <p className="badge border border-brand-200 bg-white/80 px-3 py-1 text-brand-700">
               <span aria-hidden>♡</span> Salud oral cerca de ti
             </p>
-            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] sm:text-6xl">
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
               Encuentra tu <span className="text-brand-600">odontólogo</span> y
               reserva tu cita en línea
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-600">
+            <p className="mt-4 max-w-lg text-lg text-slate-600">
               Odontólogos y clínicas dentales verificados en{" "}
               {cities.map((c) => c.name).join(", ")} (Cundinamarca). Opiniones
               reales de pacientes y confirmación por WhatsApp.
             </p>
-            <div className="mt-8 max-w-2xl text-slate-900">
+            <div className="mt-6 text-slate-900">
               <SearchBox cities={cities} specialties={specs} />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -62,6 +81,27 @@ export default async function Home() {
               </Suspense>
             </div>
           </div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 rounded-2xl border border-white/70 bg-white/75 p-4 text-sm font-medium text-slate-700 shadow-lg shadow-brand-900/5 backdrop-blur-md lg:flex lg:w-fit lg:gap-0 lg:divide-x lg:divide-slate-200 lg:px-2">
+            {TRUST.map(([label, d]) => (
+              <li key={label} className="flex items-center gap-2 lg:px-5">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0 text-brand-600"
+                  aria-hidden
+                >
+                  <path d={d} />
+                </svg>
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -92,7 +132,7 @@ export default async function Home() {
               <img
                 src={cityIcon(c.slug)}
                 alt=""
-                className="h-16 w-16 shrink-0 object-contain"
+                className="icono h-16 w-16 shrink-0 object-contain"
               />
               <div className="min-w-0">
                 <p className="text-lg font-bold text-slate-900">
@@ -146,7 +186,7 @@ export default async function Home() {
               <img
                 src={`/iconos/${icon}.png`}
                 alt=""
-                className="h-16 w-16 shrink-0 object-contain"
+                className="icono h-16 w-16 shrink-0 object-contain"
               />
               <div>
                 <p className="text-lg font-bold text-slate-900">{t}</p>

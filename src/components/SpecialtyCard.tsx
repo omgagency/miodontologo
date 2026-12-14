@@ -46,7 +46,7 @@ export function SpecialtyCard({
       <div className="grid h-16 place-items-center">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt="" className="h-16 w-16 object-contain" />
+          <img src={img} alt="" className="icono h-16 w-16 object-contain" />
         ) : (
           <LogoMark size={56} className="text-brand-500" />
         )}
