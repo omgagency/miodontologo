@@ -15,7 +15,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const expired = provider.paidUntil && provider.paidUntil < new Date().toISOString().slice(0, 10);
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
-      <aside className="border-b border-slate-200 bg-white lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
+      <aside className="border-b border-sand-200 bg-sand-50 lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between p-4">
           <Logo />
         </div>

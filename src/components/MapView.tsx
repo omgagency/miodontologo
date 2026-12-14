@@ -9,7 +9,7 @@ export type MapPoint = { id: number | string; lat: number; lng: number; title: s
 const icon = (urgent?: boolean) =>
   L.divIcon({
     className: "",
-    html: `<div style="background:${urgent ? "#dc2626" : "#0d9488"};width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>`,
+    html: `<div style="background:${urgent ? "#b4230f" : "#25392c"};width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>`,
     iconSize: [26, 26],
     iconAnchor: [13, 26],
     popupAnchor: [0, -24],

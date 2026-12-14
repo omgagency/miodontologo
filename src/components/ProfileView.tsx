@@ -80,7 +80,7 @@ export async function ProfileView({ slug, expectedType }: { slug: string; expect
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-bold">{name}</h1>
-                {p.verifiedAt && <span className="badge bg-sky-50 text-sky-700">✔ Registro profesional verificado</span>}
+                {p.verifiedAt && <span className="badge bg-brand-50 text-brand-700">✔ Registro profesional verificado</span>}
               </div>
               {p.headline && <p className="text-slate-600">{p.headline}</p>}
               <p className="mt-1 text-sm text-slate-700">

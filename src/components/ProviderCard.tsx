@@ -38,9 +38,9 @@ export function ProviderCard({ p, next, urgentMode = false }: { p: SearchResult;
           <Link href={href} className="text-lg font-semibold text-slate-900 hover:text-brand-700">
             {name}
           </Link>
-          {p.type === "clinic" && <span className="badge bg-indigo-50 text-indigo-700">Clínica</span>}
+          {p.type === "clinic" && <span className="badge bg-sand-200 text-brand-800">Clínica</span>}
           {p.featuredActive && <span className="badge bg-brand-50 text-brand-700">Destacado</span>}
-          {p.verifiedAt && <span className="badge bg-sky-50 text-sky-700">✔ Verificado</span>}
+          {p.verifiedAt && <span className="badge bg-brand-50 text-brand-700">✔ Verificado</span>}
           {p.openNow && <span className="badge bg-red-50 text-red-700">● Atiende urgencias ahora</span>}
         </div>
         <p className="text-sm text-slate-600">{p.specialties.map((s) => s.name).join(" · ") || p.headline}</p>

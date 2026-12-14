@@ -16,7 +16,7 @@ const STATUS: Record<string, [string, string]> = {
   pending: ["Por confirmar", "bg-amber-50 text-amber-800"],
   confirmed: ["Confirmada", "bg-emerald-50 text-emerald-700"],
   cancelled: ["Cancelada", "bg-slate-100 text-slate-600"],
-  completed: ["Atendida", "bg-sky-50 text-sky-700"],
+  completed: ["Atendida", "bg-brand-50 text-brand-700"],
   no_show: ["No asistió", "bg-slate-100 text-slate-600"],
 };
 

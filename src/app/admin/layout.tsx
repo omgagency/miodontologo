@@ -26,14 +26,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
-      <aside className="border-b border-slate-200 bg-slate-900 text-slate-100 lg:w-60 lg:shrink-0 lg:border-0">
+      <aside className="border-b border-slate-200 bg-brand-800 text-slate-100 lg:w-60 lg:shrink-0 lg:border-0">
         <div className="p-4">
-          <Logo className="[&>span:last-child]:text-white" />
+          <Logo dark />
           <p className="mt-1 text-xs text-slate-400">Super admin</p>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-2 pb-3 lg:flex-col">
           {nav.map(([href, label]) => (
-            <Link key={href} href={href} className="whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+            <Link key={href} href={href} className="whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-white/10">
               {label}
             </Link>
           ))}

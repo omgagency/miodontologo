@@ -11,7 +11,7 @@ const STATUS: Record<string, [string, string]> = {
   pending: ["Por confirmar", "bg-amber-50 text-amber-800 ring-amber-200"],
   confirmed: ["Confirmada", "bg-emerald-50 text-emerald-700 ring-emerald-200"],
   cancelled: ["Cancelada", "bg-slate-100 text-slate-500 ring-slate-200"],
-  completed: ["Atendida", "bg-sky-50 text-sky-700 ring-sky-200"],
+  completed: ["Atendida", "bg-brand-50 text-brand-700 ring-sky-200"],
   no_show: ["No asistió", "bg-slate-100 text-slate-600 ring-slate-200"],
 };
 
@@ -92,7 +92,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/panel">) 
                           <p className="font-semibold">
                             {bogotaTime(a.startsAt)}–{bogotaTime(a.endsAt)} · {pat.name ?? "Sin nombre"}
                             <span className={`badge ml-2 ring-1 ${cls}`}>{label}</span>
-                            {a.firstVisit && <span className="badge ml-1 bg-indigo-50 text-indigo-700">Primera visita</span>}
+                            {a.firstVisit && <span className="badge ml-1 bg-sand-200 text-brand-800">Primera visita</span>}
                             {a.source === "web" && <span className="badge ml-1 bg-slate-100 text-slate-600">Web</span>}
                           </p>
                           <p className="text-sm text-slate-600">

@@ -1,33 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #effcf9;
-  --color-brand-100: #c9f5ec;
-  --color-brand-200: #94eadb;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
-  --color-urgent-500: #ef4444;
-  --color-urgent-600: #dc2626;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #f1f4f1;
+  --color-brand-100: #dfe7e0;
+  --color-brand-200: #c0cfc3;
+  --color-brand-300: #95ad9a;
+  --color-brand-400: #6b8a72;
+  --color-brand-500: #4b6b53;
+  --color-brand-600: #35523d;
+  --color-brand-700: #2b4432;
+  --color-brand-800: #25392c;
+  --color-brand-900: #1a2a1f;
+  --color-accent-300: #e6d5b3;
+  --color-accent-400: #d8bf8f;
+  --color-accent-500: #b8955a;
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f4efe7;
+  --color-sand-200: #e9e1d4;
+  --color-urgent-500: #c2410c;
+  --color-urgent-600: #b4230f;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900;
+  @apply bg-sand-100 text-slate-900;
+}
+
+h1,
+h2 {
+  @apply font-serif font-semibold tracking-tight text-brand-900;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  @apply btn bg-brand-800 text-white hover:bg-brand-900;
 }
 
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100;
+  @apply btn border border-brand-800/20 bg-white text-brand-900 hover:bg-sand-50;
 }
 
 @utility btn-urgent {
@@ -39,11 +53,11 @@ body {
 }
 
 @utility btn-sm {
-  @apply px-3 py-1.5 text-xs;
+  @apply px-3.5 py-1.5 text-xs;
 }
 
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  @apply w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100;
 }
 
 @utility label {
@@ -51,7 +65,7 @@ body {
 }
 
 @utility card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-3xl border border-sand-200 bg-white shadow-[0_1px_2px_rgba(37,57,44,0.04)];
 }
 
 @utility badge {

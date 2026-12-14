@@ -30,7 +30,7 @@ export function NearMeButton({ label = "Cerca de mí", className = "btn-secondar
   return (
     <span className="inline-flex flex-col">
       <button type="button" onClick={locate} className={className} disabled={state === "loading"}>
-        📍 {state === "loading" ? "Ubicando…" : label}
+        {state === "loading" ? "Ubicando…" : label}
       </button>
       {state === "error" && <span className="mt-1 text-xs text-red-600">No pudimos obtener tu ubicación. Revisa los permisos del navegador.</span>}
     </span>
