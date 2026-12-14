@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .innerJoin(cities, eq(cities.id, locations.cityId))
       .where(visibleProvider()),
   ]);
-  const urls: MetadataRoute.Sitemap = [{ url: base, changeFrequency: "daily", priority: 1 }, { url: `${base}/urgencias`, priority: 0.9 }];
+  const urls: MetadataRoute.Sitemap = [{ url: base, changeFrequency: "daily", priority: 1 }, { url: `${base}/urgencias`, priority: 0.9 }, { url: `${base}/especialidades`, priority: 0.7 }];
   for (const c of cityRows) {
     urls.push({ url: `${base}/odontologo/${c.slug}`, priority: 0.9 });
     urls.push({ url: `${base}/urgencias/${c.slug}`, priority: 0.9 });

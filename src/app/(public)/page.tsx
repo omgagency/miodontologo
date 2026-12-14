@@ -6,7 +6,7 @@ import { getActiveCities, getActiveSpecialties } from "@/lib/queries";
 import { NearMeButton } from "@/components/NearMeButton";
 import { SearchBox } from "@/components/SearchBox";
 import { LogoMark } from "@/components/Header";
-import { SpecialtyCard, TINTS } from "@/components/SpecialtyCard";
+import { SpecialtyCard } from "@/components/SpecialtyCard";
 
 const TRUST: [string, string][] = [
   [
@@ -106,17 +106,34 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="text-2xl">Especialidades</h2>
-        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-5">
-          {specs.map((s, i) => (
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-bold sm:text-4xl">Especialidades</h2>
+            <p className="mt-1 text-lg text-slate-500">
+              Cuidado profesional para cada sonrisa.
+            </p>
+          </div>
+          <Link href="/especialidades" className="btn-secondary">
+            Ver todas las especialidades <span aria-hidden>→</span>
+          </Link>
+        </div>
+        <div className="-mx-4 mt-6 flex snap-x gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+          {featured(specs).map((s) => (
             <SpecialtyCard
               key={s.id}
               slug={s.slug}
               name={s.name}
               description={s.description}
-              tint={TINTS[i % TINTS.length]}
+              className="w-44 shrink-0 snap-start lg:w-auto"
             />
           ))}
+          <SpecialtyCard
+            slug="urgencias"
+            name="Urgencias"
+            description={null}
+            href="/urgencias"
+            className="w-44 shrink-0 snap-start lg:w-auto"
+          />
         </div>
       </section>
 
@@ -265,4 +282,19 @@ function BellIcon() {
       <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 21h4" />
     </svg>
   );
+}
+
+/** Especialidades que se muestran en el inicio (el resto en /especialidades). */
+const DESTACADAS = [
+  "odontologo",
+  "ortodoncista",
+  "implantologo",
+  "estetica-dental",
+  "odontopediatra",
+];
+function featured<T extends { slug: string }>(specs: T[]) {
+  const picked = DESTACADAS.map((slug) =>
+    specs.find((s) => s.slug === slug),
+  ).filter((s): s is T => !!s);
+  return picked.length === DESTACADAS.length ? picked : specs.slice(0, 5);
 }
