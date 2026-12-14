@@ -4,15 +4,27 @@ import { db } from "@/db";
 import { plans, providers } from "@/db/schema";
 import { displayName } from "@/lib/format";
 import { todayBogota } from "@/lib/time";
+import { Select } from "@/components/ui/Select";
 
-const STATUS: Record<string, string> = { active: "Activo", paused: "Pausado", pending: "Pendiente", rejected: "Rechazado" };
+const STATUS: Record<string, string> = {
+  active: "Activo",
+  paused: "Pausado",
+  pending: "Pendiente",
+  rejected: "Rechazado",
+};
 
-export default async function Page({ searchParams }: PageProps<"/admin/perfiles">) {
+export default async function Page({
+  searchParams,
+}: PageProps<"/admin/perfiles">) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const conds: SQL[] = [];
-  if (q) conds.push(or(ilike(providers.name, `%${q}%`), ilike(providers.email, `%${q}%`))!);
-  if (typeof sp.estado === "string" && sp.estado) conds.push(eq(providers.status, sp.estado as "active"));
+  if (q)
+    conds.push(
+      or(ilike(providers.name, `%${q}%`), ilike(providers.email, `%${q}%`))!,
+    );
+  if (typeof sp.estado === "string" && sp.estado)
+    conds.push(eq(providers.status, sp.estado as "active"));
   const list = await db
     .select({ p: providers, plan: plans.name })
     .from(providers)
@@ -29,15 +41,24 @@ export default async function Page({ searchParams }: PageProps<"/admin/perfiles"
         </Link>
       </div>
       <form className="flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} className="input w-64" placeholder="Buscar por nombre o correo" />
-        <select name="estado" defaultValue={(sp.estado as string) ?? ""} className="input w-auto">
+        <input
+          name="q"
+          defaultValue={q}
+          className="input w-64"
+          placeholder="Buscar por nombre o correo"
+        />
+        <Select
+          name="estado"
+          defaultValue={(sp.estado as string) ?? ""}
+          className="input w-auto"
+        >
           <option value="">Todos</option>
           {Object.entries(STATUS).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>
           ))}
-        </select>
+        </Select>
         <button className="btn-secondary">Filtrar</button>
       </form>
       <div className="card overflow-x-auto">
@@ -56,16 +77,33 @@ export default async function Page({ searchParams }: PageProps<"/admin/perfiles"
             {list.map(({ p, plan }) => (
               <tr key={p.id}>
                 <td>
-                  <Link className="link font-medium" href={`/admin/perfiles/${p.id}`}>
+                  <Link
+                    className="link font-medium"
+                    href={`/admin/perfiles/${p.id}`}
+                  >
                     {displayName(p)}
                   </Link>
-                  {p.isDemo && <span className="badge ml-1 bg-amber-50 text-amber-700">demo</span>}
+                  {p.isDemo && (
+                    <span className="badge ml-1 bg-amber-50 text-amber-700">
+                      demo
+                    </span>
+                  )}
                 </td>
                 <td>{p.type === "clinic" ? "Clínica" : "Odontólogo"}</td>
                 <td>{STATUS[p.status]}</td>
                 <td>{plan ?? "—"}</td>
-                <td className={p.paidUntil && p.paidUntil < today ? "text-red-600" : ""}>{p.paidUntil ?? "Sin vencimiento"}</td>
-                <td>{p.ratingCount ? `${p.ratingAvg.toFixed(1)} (${p.ratingCount})` : "—"}</td>
+                <td
+                  className={
+                    p.paidUntil && p.paidUntil < today ? "text-red-600" : ""
+                  }
+                >
+                  {p.paidUntil ?? "Sin vencimiento"}
+                </td>
+                <td>
+                  {p.ratingCount
+                    ? `${p.ratingAvg.toFixed(1)} (${p.ratingCount})`
+                    : "—"}
+                </td>
               </tr>
             ))}
           </tbody>

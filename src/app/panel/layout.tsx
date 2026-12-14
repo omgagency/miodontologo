@@ -7,12 +7,19 @@ import { profilePath } from "@/lib/site";
 import { staffLogout } from "../(auth)/ingresar/actions";
 import { switchProvider } from "./actions";
 import { PanelNav } from "./PanelNav";
+import { Select } from "@/components/ui/Select";
 
 export const metadata: Metadata = { title: "Panel", robots: { index: false } };
 
-export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+export default async function PanelLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const { user, provider, plan, managed, features } = await panelContext();
-  const expired = provider.paidUntil && provider.paidUntil < new Date().toISOString().slice(0, 10);
+  const expired =
+    provider.paidUntil &&
+    provider.paidUntil < new Date().toISOString().slice(0, 10);
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       <aside className="border-b border-sand-200 bg-sand-50 lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
@@ -22,16 +29,25 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <div className="px-4 pb-3">
           {managed.length > 1 ? (
             <form action={switchProvider}>
-              <label className="label text-xs" htmlFor="p">Perfil</label>
-              <select id="p" name="p" defaultValue={provider.id} className="input">
+              <label className="label text-xs" htmlFor="p">
+                Perfil
+              </label>
+              <Select
+                id="p"
+                name="p"
+                defaultValue={provider.id}
+                className="input"
+              >
                 {managed.map((m) => (
                   <option key={m.id} value={m.id}>
                     {displayName(m)}
                     {m.type === "clinic" ? " (clínica)" : ""}
                   </option>
                 ))}
-              </select>
-              <button className="btn-secondary btn-sm mt-2 w-full">Cambiar</button>
+              </Select>
+              <button className="btn-secondary btn-sm mt-2 w-full">
+                Cambiar
+              </button>
             </form>
           ) : (
             <p className="text-sm font-semibold">{displayName(provider)}</p>
@@ -58,10 +74,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </aside>
       <div className="min-w-0 flex-1">
         {provider.status !== "active" && (
-          <p className="bg-amber-100 px-4 py-2 text-sm text-amber-900">Tu perfil no está activo, por eso no aparece en el directorio.</p>
+          <p className="bg-amber-100 px-4 py-2 text-sm text-amber-900">
+            Tu perfil no está activo, por eso no aparece en el directorio.
+          </p>
         )}
         {expired && (
-          <p className="bg-red-100 px-4 py-2 text-sm text-red-900">Tu suscripción venció el {provider.paidUntil}. El perfil está pausado hasta registrar el pago.</p>
+          <p className="bg-red-100 px-4 py-2 text-sm text-red-900">
+            Tu suscripción venció el {provider.paidUntil}. El perfil está
+            pausado hasta registrar el pago.
+          </p>
         )}
         <div className="mx-auto max-w-6xl p-4 sm:p-6">{children}</div>
       </div>
