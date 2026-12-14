@@ -163,10 +163,10 @@ export default async function Home() {
               <img
                 src={`/iconos/${icon}.png`}
                 alt=""
-                className="h-20 w-20 shrink-0 object-contain"
+                className="h-16 w-16 shrink-0 object-contain"
               />
               <div>
-                <p className="text-xl font-bold text-slate-900">{t}</p>
+                <p className="text-lg font-bold text-slate-900">{t}</p>
                 <p className="mt-1 text-sm text-slate-500">{d}</p>
               </div>
             </div>

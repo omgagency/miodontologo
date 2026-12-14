@@ -41,23 +41,17 @@ export function SpecialtyCard({
   return (
     <Link
       href={`/${slug}`}
-      className={`group relative flex flex-col rounded-3xl border border-sand-200 bg-gradient-to-b ${tint} p-4 transition hover:-translate-y-1 hover:shadow-lg`}
+      className={`group relative flex flex-col rounded-3xl border border-sand-200 bg-gradient-to-b ${tint} p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg`}
     >
-      <span
-        className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-brand-300/60 text-white transition group-hover:bg-brand-600"
-        aria-hidden
-      >
-        →
-      </span>
-      <div className="grid h-24 place-items-center">
+      <div className="grid h-16 place-items-center">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt="" className="h-24 w-24 object-contain" />
+          <img src={img} alt="" className="h-16 w-16 object-contain" />
         ) : (
           <LogoMark size={56} className="text-brand-500" />
         )}
       </div>
-      <p className="mt-3 font-bold text-slate-900">{name}</p>
+      <p className="mt-3 font-bold leading-snug text-slate-900">{name}</p>
       <p className="mt-1 line-clamp-2 text-xs text-slate-500">{description}</p>
     </Link>
   );
