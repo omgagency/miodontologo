@@ -8,6 +8,30 @@ import { SearchBox } from "@/components/SearchBox";
 import { LogoMark } from "@/components/Header";
 import { SpecialtyCard } from "@/components/SpecialtyCard";
 
+const PASOS: [string, string, string, string, string][] = [
+  [
+    "paso-busca",
+    "1. Busca",
+    "Por especialidad, ciudad o cerca de ti. Compara opiniones verificadas y precios.",
+    "Buscar odontólogo",
+    "/buscar",
+  ],
+  [
+    "paso-reserva",
+    "2. Reserva",
+    "Elige el horario, el motivo de consulta y confirma con tu celular por WhatsApp.",
+    "Ver especialidades",
+    "/especialidades",
+  ],
+  [
+    "paso-asiste",
+    "3. Asiste",
+    "Recibe recordatorio y, después de tu cita, deja tu opinión.",
+    "Mis citas",
+    "/mis-citas",
+  ],
+];
+
 const TRUST: [string, string][] = [
   [
     "Perfiles verificados",
@@ -138,7 +162,10 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <h2 className="text-2xl font-bold sm:text-3xl">Ciudades</h2>
+        <h2 className="text-3xl font-bold sm:text-4xl">Ciudades</h2>
+        <p className="mt-1 text-lg text-slate-500">
+          Odontólogos y urgencias en tu municipio.
+        </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {cities.map((c) => (
             <div
@@ -178,41 +205,32 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-10 pt-2">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            [
-              "paso-busca",
-              "1. Busca",
-              "Por especialidad, ciudad o cerca de ti. Compara opiniones verificadas y precios.",
-            ],
-            [
-              "paso-reserva",
-              "2. Reserva",
-              "Elige el horario, el motivo de consulta y confirma con tu celular por WhatsApp.",
-            ],
-            [
-              "paso-asiste",
-              "3. Asiste",
-              "Recibe recordatorio y, después de tu cita, deja tu opinión.",
-            ],
-          ].map(([icon, t, d]) => (
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="text-3xl font-bold sm:text-4xl">Cómo funciona</h2>
+        <p className="mt-1 text-lg text-slate-500">
+          Reserva tu cita en tres pasos, sin llamadas ni filas.
+        </p>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {PASOS.map(([icon, t, d, cta, href]) => (
             <div
               key={t}
-              className="flex items-center gap-4 rounded-3xl border border-sand-200 bg-white p-4 shadow-sm"
+              className="flex flex-col items-center rounded-3xl border border-sand-200 bg-white px-6 py-8 text-center shadow-sm"
             >
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand-100/60">
+              <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-100/60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`/iconos/${icon}.png`}
                   alt=""
-                  className="icono h-11 w-11 object-contain"
+                  className="icono h-12 w-12 object-contain"
                 />
               </span>
-              <div>
-                <p className="text-lg font-bold text-slate-900">{t}</p>
-                <p className="mt-1 text-sm text-slate-500">{d}</p>
-              </div>
+              <p className="mt-5 text-xl font-bold text-slate-900">{t}</p>
+              <p className="mt-2 max-w-xs flex-1 text-sm leading-relaxed text-slate-500">
+                {d}
+              </p>
+              <Link href={href} className="btn-primary mt-6">
+                {cta} <span aria-hidden>→</span>
+              </Link>
             </div>
           ))}
         </div>
